@@ -133,7 +133,7 @@ concerns.
 `codex-term/v1` (`count` is dropped). `CanonicalizeSettings` /
 `SettingsDigest` implement `codex-settings/v1`. Nested contact-block keys
 (`contact`, `hours`, `hours_exceptions`, `map`) are closed. Official vectors
-are vendored from `@ui8kit/contract` commit `8a09c8f`.
+are vendored from `@ui8kit/contract` commit `548408e` (core unchanged since `8a09c8f`).
 
 `Manifest.Canonical` sorts set-like declarations while preserving field and
 option order for the v1 digest. `Manifest.Digest` is `codex-manifest/v1` over
@@ -150,3 +150,24 @@ taxonomy, and revision fixtures. `conformance/contract` pins the TypeScript
 schemas and the official `codex-entry/v1` and `codex-manifest/v2` vectors.
 Adapters should run these fixtures without local module replacements before
 claiming Codex compatibility.
+
+## Records next to the core (managed/v1)
+
+`@ui8kit/contract` 0.7.0 publishes the records a managed site's API serves next to
+the core (`conformance/contract/schemas/`, vendored, not owned here): media,
+runtime content types, users with OIDC identities, roles, API tokens, and the
+commerce records order, payment, refund and entitlement. HTTP, tokens and
+identity stay outside Codex (rule 1 of AGENTS.md); Codex owns only how they meet
+the content model:
+
+- A runtime content type is a manifest record type with `id` = its slug and
+  fields `field:<name>`. Its 18 panel field types map onto the Codex field types
+  (`x-manifest-projection` of `content-type.schema.json`): `money` is a `number`
+  field with `fastygo.codex/money`, `url` a `string` with `fastygo.codex/uri`,
+  `relation_many` a `relation`, and `email`, `date`, `image`, `file`, `slug`,
+  `color` are `string` fields.
+- A shop catalog is plain kinds: `product`, `offer` (price as money in integer
+  minor units, `currency`, optional `stock`) and `seller`, declared by a manifest
+  (`conformance/fixtures/commerce.manifest.json`). Orders, payments, refunds and
+  entitlements are not entries: they have their own lifecycle and live in the
+  application, with their schemas in the contract.

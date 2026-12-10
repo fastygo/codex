@@ -3,7 +3,7 @@
 # Usage: scripts/refresh-ui8kit-contract.sh [commit]
 set -euo pipefail
 
-COMMIT="${1:-8a09c8fbf9229a00b3d16850afc17808a74e8366}"
+COMMIT="${1:-548408eea663b1154bf1f4f6ba7a80e54269efbf}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DEST="$ROOT/conformance/contract"
 TMP="$(mktemp -d)"

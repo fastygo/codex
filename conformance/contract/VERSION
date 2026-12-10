@@ -1,6 +1,6 @@
 package: @ui8kit/contract
-version: 0.2.0
-commit: 8a09c8fbf9229a00b3d16850afc17808a74e8366
-parent: 1858bc1a98f9307af22eb0049fe3d1aaeff6cd55
+version: 0.7.0
+commit: 548408eea663b1154bf1f4f6ba7a80e54269efbf
+parent: 9e7eccb36539961e3b62e133d9c4eb5d72cb099e
 source: https://github.com/ui8kit/contract
 note: schemas and fixtures/vectors/*.json only; do not tighten vendored JSON Schema

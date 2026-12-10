@@ -190,6 +190,24 @@ func decodeSemantic(t *testing.T, data []byte) any {
 	return value
 }
 
+// The commerce catalog of @ui8kit/contract managed/v1 (fixtures/commerce/manifest.json): product, offer and seller are
+// plain kinds of one manifest; money is a number field with the fastygo.codex/money rule.
+func TestCommerceManifestFixture(t *testing.T) {
+	manifest, err := conformance.ManifestFixture("commerce.manifest.json")
+	if err != nil {
+		t.Fatalf("ManifestFixture() error = %v", err)
+	}
+	kinds := map[string]bool{}
+	for _, resource := range manifest.Resources {
+		kinds[string(resource.Record.ID)] = true
+	}
+	for _, kind := range []string{"product", "offer", "seller"} {
+		if !kinds[kind] {
+			t.Fatalf("commerce manifest lacks kind %q", kind)
+		}
+	}
+}
+
 func TestReadFixtureRejectsTraversal(t *testing.T) {
 	if _, err := conformance.ReadFixture("../article.entry.json"); err == nil {
 		t.Fatal("ReadFixture() error = nil")
@@ -202,7 +220,7 @@ func TestContractPin(t *testing.T) {
 		t.Fatalf("contract pin: %v", err)
 	}
 	text := string(data)
-	if !strings.Contains(text, "8a09c8f") {
+	if !strings.Contains(text, "548408e") {
 		t.Fatalf("unexpected contract pin:\n%s", text)
 	}
 	for _, name := range []string{"canonical.json", "manifest.json", "term.json", "settings.json"} {
